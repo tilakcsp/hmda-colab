@@ -1,0 +1,777 @@
+{
+  "description": "Logistic regression, label 1 = recorded approval. Demonstration only, not a lending tool.",
+  "intercept": -8.166715397351657,
+  "threshold": 0.5,
+  "numeric": [
+    "income",
+    "loan_amount",
+    "property_value",
+    "loan_term",
+    "tract_to_msa_income_percentage",
+    "ffiec_msa_md_median_family_income",
+    "tract_owner_occupied_units",
+    "tract_one_to_four_family_homes",
+    "tract_median_age_of_housing_units"
+  ],
+  "derived": {
+    "log_income": "LN(1 + GREATEST(n_income, 0))",
+    "log_loan_amount": "LN(1 + GREATEST(n_loan_amount, 0))",
+    "log_property_value": "LN(1 + GREATEST(n_property_value, 0))",
+    "loan_to_income": "CASE WHEN n_income > 0 THEN n_loan_amount / (n_income * 1000) END"
+  },
+  "imputed_order": [
+    "income",
+    "loan_amount",
+    "property_value",
+    "loan_term",
+    "tract_to_msa_income_percentage",
+    "ffiec_msa_md_median_family_income",
+    "tract_owner_occupied_units",
+    "tract_one_to_four_family_homes",
+    "tract_median_age_of_housing_units",
+    "log_income",
+    "log_loan_amount",
+    "log_property_value",
+    "loan_to_income"
+  ],
+  "categorical": [
+    "debt_to_income_ratio",
+    "loan_type",
+    "total_units",
+    "construction_method",
+    "occupancy_type",
+    "conforming_loan_limit",
+    "state_code"
+  ],
+  "impute_median": {
+    "n_income": 101.0,
+    "n_loan_amount": 295000.0,
+    "n_property_value": 355000.0,
+    "n_loan_term": 360.0,
+    "n_tract_to_msa_income_percentage": 104.0,
+    "n_ffiec_msa_md_median_family_income": 93200.0,
+    "n_tract_owner_occupied_units": 1163.0,
+    "n_tract_one_to_four_family_homes": 1607.0,
+    "n_tract_median_age_of_housing_units": 34.0,
+    "n_log_income": 4.61512051684126,
+    "n_log_loan_amount": 12.59473402514672,
+    "n_log_property_value": 12.75130259456002,
+    "n_loan_to_income": 2.8846153846153846
+  },
+  "category_levels": {
+    "debt_to_income_ratio": [
+      "30%-<36%",
+      "20%-<30%",
+      "50%-60%",
+      "49",
+      "<20%",
+      "44",
+      ">60%",
+      "42",
+      "43",
+      "48",
+      "41",
+      "40",
+      "47",
+      "45",
+      "39",
+      "46",
+      "38",
+      "37",
+      "36",
+      "NA",
+      "Exempt"
+    ],
+    "loan_type": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "total_units": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "construction_method": [
+      "1",
+      "2"
+    ],
+    "occupancy_type": [
+      "1",
+      "2",
+      "3"
+    ],
+    "conforming_loan_limit": [
+      "C",
+      "NC",
+      "U"
+    ],
+    "state_code": [
+      "TX",
+      "FL",
+      "CA",
+      "NC",
+      "GA",
+      "OH",
+      "IL",
+      "NY",
+      "MI",
+      "PA",
+      "VA",
+      "AZ",
+      "SC",
+      "TN",
+      "IN",
+      "WA",
+      "CO",
+      "NJ",
+      "AL",
+      "MO",
+      "MD",
+      "MN",
+      "WI",
+      "MA",
+      "LA",
+      "KY",
+      "OK",
+      "OR",
+      "UT",
+      "NV",
+      "AR",
+      "MS",
+      "IA",
+      "CT",
+      "KS",
+      "NA",
+      "ID",
+      "NM",
+      "NE",
+      "WV",
+      "DE",
+      "ME",
+      "PR",
+      "NH",
+      "MT",
+      "RI",
+      "HI",
+      "SD",
+      "AK",
+      "ND",
+      "WY",
+      "DC",
+      "VT",
+      "GU",
+      "VI"
+    ]
+  },
+  "slot_order": "imputed numerics (numeric then derived), missing indicators (numeric), one-hot categoricals (category_levels order, then one __unknown slot for unseen levels)",
+  "slots": [
+    {
+      "slot": 0,
+      "name": "i_income",
+      "coef": -2.0272301626011712e-06
+    },
+    {
+      "slot": 1,
+      "name": "i_loan_amount",
+      "coef": -3.2965969585929905e-07
+    },
+    {
+      "slot": 2,
+      "name": "i_property_value",
+      "coef": -8.688855916019796e-08
+    },
+    {
+      "slot": 3,
+      "name": "i_loan_term",
+      "coef": 0.0014308017943446226
+    },
+    {
+      "slot": 4,
+      "name": "i_tract_to_msa_income_percentage",
+      "coef": 0.0031214460263885896
+    },
+    {
+      "slot": 5,
+      "name": "i_ffiec_msa_md_median_family_income",
+      "coef": 2.570151421967732e-06
+    },
+    {
+      "slot": 6,
+      "name": "i_tract_owner_occupied_units",
+      "coef": -4.121461813958172e-05
+    },
+    {
+      "slot": 7,
+      "name": "i_tract_one_to_four_family_homes",
+      "coef": 0.0002148098622752371
+    },
+    {
+      "slot": 8,
+      "name": "i_tract_median_age_of_housing_units",
+      "coef": 0.003324471801360384
+    },
+    {
+      "slot": 9,
+      "name": "i_log_income",
+      "coef": 0.30848944669495365
+    },
+    {
+      "slot": 10,
+      "name": "i_log_loan_amount",
+      "coef": -0.6336789091962844
+    },
+    {
+      "slot": 11,
+      "name": "i_log_property_value",
+      "coef": 1.1425280689029607
+    },
+    {
+      "slot": 12,
+      "name": "i_loan_to_income",
+      "coef": 0.00041508672580518836
+    },
+    {
+      "slot": 13,
+      "name": "m_income",
+      "coef": 1.5250427713420718
+    },
+    {
+      "slot": 14,
+      "name": "m_loan_amount",
+      "coef": 0.0
+    },
+    {
+      "slot": 15,
+      "name": "m_property_value",
+      "coef": 12.672389198607512
+    },
+    {
+      "slot": 16,
+      "name": "m_loan_term",
+      "coef": -1.4478465482564074
+    },
+    {
+      "slot": 17,
+      "name": "m_tract_to_msa_income_percentage",
+      "coef": 0.0
+    },
+    {
+      "slot": 18,
+      "name": "m_ffiec_msa_md_median_family_income",
+      "coef": 0.0
+    },
+    {
+      "slot": 19,
+      "name": "m_tract_owner_occupied_units",
+      "coef": 0.0
+    },
+    {
+      "slot": 20,
+      "name": "m_tract_one_to_four_family_homes",
+      "coef": 0.0
+    },
+    {
+      "slot": 21,
+      "name": "m_tract_median_age_of_housing_units",
+      "coef": 0.0
+    },
+    {
+      "slot": 22,
+      "name": "o_debt_to_income_ratio_30%-<36%",
+      "coef": 0.4896833121011148
+    },
+    {
+      "slot": 23,
+      "name": "o_debt_to_income_ratio_20%-<30%",
+      "coef": 0.3629646228591457
+    },
+    {
+      "slot": 24,
+      "name": "o_debt_to_income_ratio_50%-60%",
+      "coef": -1.0724800183822727
+    },
+    {
+      "slot": 25,
+      "name": "o_debt_to_income_ratio_49",
+      "coef": 0.2281551589054369
+    },
+    {
+      "slot": 26,
+      "name": "o_debt_to_income_ratio_<20%",
+      "coef": -0.4572162094976412
+    },
+    {
+      "slot": 27,
+      "name": "o_debt_to_income_ratio_44",
+      "coef": 0.36916504697903835
+    },
+    {
+      "slot": 28,
+      "name": "o_debt_to_income_ratio_>60%",
+      "coef": -3.9894961143715033
+    },
+    {
+      "slot": 29,
+      "name": "o_debt_to_income_ratio_42",
+      "coef": 0.4391092573466067
+    },
+    {
+      "slot": 30,
+      "name": "o_debt_to_income_ratio_43",
+      "coef": 0.39316887229460984
+    },
+    {
+      "slot": 31,
+      "name": "o_debt_to_income_ratio_48",
+      "coef": 0.1449662322175238
+    },
+    {
+      "slot": 32,
+      "name": "o_debt_to_income_ratio_41",
+      "coef": 0.45280523689228563
+    },
+    {
+      "slot": 33,
+      "name": "o_debt_to_income_ratio_40",
+      "coef": 0.47763120099064976
+    },
+    {
+      "slot": 34,
+      "name": "o_debt_to_income_ratio_47",
+      "coef": 0.2334542801444571
+    },
+    {
+      "slot": 35,
+      "name": "o_debt_to_income_ratio_45",
+      "coef": 0.28574314773062737
+    },
+    {
+      "slot": 36,
+      "name": "o_debt_to_income_ratio_39",
+      "coef": 0.4711456158901659
+    },
+    {
+      "slot": 37,
+      "name": "o_debt_to_income_ratio_46",
+      "coef": 0.2291559437112428
+    },
+    {
+      "slot": 38,
+      "name": "o_debt_to_income_ratio_38",
+      "coef": 0.4906533844884396
+    },
+    {
+      "slot": 39,
+      "name": "o_debt_to_income_ratio_37",
+      "coef": 0.49182453979863977
+    },
+    {
+      "slot": 40,
+      "name": "o_debt_to_income_ratio_36",
+      "coef": 0.49376510621251146
+    },
+    {
+      "slot": 41,
+      "name": "o_debt_to_income_ratio_NA",
+      "coef": -0.8056223722325582
+    },
+    {
+      "slot": 42,
+      "name": "o_debt_to_income_ratio_Exempt",
+      "coef": 3.0838553562026445
+    },
+    {
+      "slot": 43,
+      "name": "o_debt_to_income_ratio___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 44,
+      "name": "o_loan_type_1",
+      "coef": -0.3412116931571943
+    },
+    {
+      "slot": 45,
+      "name": "o_loan_type_2",
+      "coef": 0.09432498232434973
+    },
+    {
+      "slot": 46,
+      "name": "o_loan_type_3",
+      "coef": 0.7262500845591154
+    },
+    {
+      "slot": 47,
+      "name": "o_loan_type_4",
+      "coef": -0.4832176093661111
+    },
+    {
+      "slot": 48,
+      "name": "o_loan_type___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 49,
+      "name": "o_total_units_1",
+      "coef": 0.2518069613313851
+    },
+    {
+      "slot": 50,
+      "name": "o_total_units_2",
+      "coef": -0.10186367727063211
+    },
+    {
+      "slot": 51,
+      "name": "o_total_units_3",
+      "coef": -0.7838475152922255
+    },
+    {
+      "slot": 52,
+      "name": "o_total_units_4",
+      "coef": -0.8715959289983112
+    },
+    {
+      "slot": 53,
+      "name": "o_total_units___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 54,
+      "name": "o_construction_method_1",
+      "coef": 0.8077700963377624
+    },
+    {
+      "slot": 55,
+      "name": "o_construction_method_2",
+      "coef": -0.807770096333873
+    },
+    {
+      "slot": 56,
+      "name": "o_construction_method___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 57,
+      "name": "o_occupancy_type_1",
+      "coef": 0.06456563389161933
+    },
+    {
+      "slot": 58,
+      "name": "o_occupancy_type_2",
+      "coef": -0.1653905588053399
+    },
+    {
+      "slot": 59,
+      "name": "o_occupancy_type_3",
+      "coef": 0.06915148574753516
+    },
+    {
+      "slot": 60,
+      "name": "o_occupancy_type___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 61,
+      "name": "o_conforming_loan_limit_C",
+      "coef": 0.41483212156198324
+    },
+    {
+      "slot": 62,
+      "name": "o_conforming_loan_limit_NC",
+      "coef": -0.41551042242842573
+    },
+    {
+      "slot": 63,
+      "name": "o_conforming_loan_limit_U",
+      "coef": 0.009632369856929775
+    },
+    {
+      "slot": 64,
+      "name": "o_conforming_loan_limit___unknown",
+      "coef": 0.0
+    },
+    {
+      "slot": 65,
+      "name": "o_state_code_TX",
+      "coef": -0.11454636367766255
+    },
+    {
+      "slot": 66,
+      "name": "o_state_code_FL",
+      "coef": -0.29343560076967184
+    },
+    {
+      "slot": 67,
+      "name": "o_state_code_CA",
+      "coef": -0.13437819160171216
+    },
+    {
+      "slot": 68,
+      "name": "o_state_code_NC",
+      "coef": 0.046731691374550195
+    },
+    {
+      "slot": 69,
+      "name": "o_state_code_GA",
+      "coef": -0.10529994075493357
+    },
+    {
+      "slot": 70,
+      "name": "o_state_code_OH",
+      "coef": 0.3008160976914967
+    },
+    {
+      "slot": 71,
+      "name": "o_state_code_IL",
+      "coef": 0.020781315722640362
+    },
+    {
+      "slot": 72,
+      "name": "o_state_code_NY",
+      "coef": -0.18795606019235256
+    },
+    {
+      "slot": 73,
+      "name": "o_state_code_MI",
+      "coef": 0.2707604179829507
+    },
+    {
+      "slot": 74,
+      "name": "o_state_code_PA",
+      "coef": 0.1740994984639
+    },
+    {
+      "slot": 75,
+      "name": "o_state_code_VA",
+      "coef": -0.04146374463547804
+    },
+    {
+      "slot": 76,
+      "name": "o_state_code_AZ",
+      "coef": 0.12968975112970146
+    },
+    {
+      "slot": 77,
+      "name": "o_state_code_SC",
+      "coef": -0.1787405129290572
+    },
+    {
+      "slot": 78,
+      "name": "o_state_code_TN",
+      "coef": -0.021327367476442767
+    },
+    {
+      "slot": 79,
+      "name": "o_state_code_IN",
+      "coef": 0.2762531898699319
+    },
+    {
+      "slot": 80,
+      "name": "o_state_code_WA",
+      "coef": 0.20810236172328095
+    },
+    {
+      "slot": 81,
+      "name": "o_state_code_CO",
+      "coef": 0.18235319674007386
+    },
+    {
+      "slot": 82,
+      "name": "o_state_code_NJ",
+      "coef": -0.3004245723772579
+    },
+    {
+      "slot": 83,
+      "name": "o_state_code_AL",
+      "coef": -0.069980061974574
+    },
+    {
+      "slot": 84,
+      "name": "o_state_code_MO",
+      "coef": 0.29183789036349717
+    },
+    {
+      "slot": 85,
+      "name": "o_state_code_MD",
+      "coef": -0.18162764552922636
+    },
+    {
+      "slot": 86,
+      "name": "o_state_code_MN",
+      "coef": 0.4371698999650601
+    },
+    {
+      "slot": 87,
+      "name": "o_state_code_WI",
+      "coef": 0.4235768072205589
+    },
+    {
+      "slot": 88,
+      "name": "o_state_code_MA",
+      "coef": -0.03205815481236082
+    },
+    {
+      "slot": 89,
+      "name": "o_state_code_LA",
+      "coef": -0.16311966775039277
+    },
+    {
+      "slot": 90,
+      "name": "o_state_code_KY",
+      "coef": -0.04835863503556921
+    },
+    {
+      "slot": 91,
+      "name": "o_state_code_OK",
+      "coef": 0.11061047542616605
+    },
+    {
+      "slot": 92,
+      "name": "o_state_code_OR",
+      "coef": 0.2813293501745722
+    },
+    {
+      "slot": 93,
+      "name": "o_state_code_UT",
+      "coef": 0.14765025087867467
+    },
+    {
+      "slot": 94,
+      "name": "o_state_code_NV",
+      "coef": 0.08206367514151185
+    },
+    {
+      "slot": 95,
+      "name": "o_state_code_AR",
+      "coef": -0.02857432439603227
+    },
+    {
+      "slot": 96,
+      "name": "o_state_code_MS",
+      "coef": -0.10869061597096191
+    },
+    {
+      "slot": 97,
+      "name": "o_state_code_IA",
+      "coef": 0.39091624401378544
+    },
+    {
+      "slot": 98,
+      "name": "o_state_code_CT",
+      "coef": -0.13269615304409507
+    },
+    {
+      "slot": 99,
+      "name": "o_state_code_KS",
+      "coef": 0.35812364719878576
+    },
+    {
+      "slot": 100,
+      "name": "o_state_code_NA",
+      "coef": -0.4824973393501865
+    },
+    {
+      "slot": 101,
+      "name": "o_state_code_ID",
+      "coef": 0.3627061428197109
+    },
+    {
+      "slot": 102,
+      "name": "o_state_code_NM",
+      "coef": -0.08120404137483439
+    },
+    {
+      "slot": 103,
+      "name": "o_state_code_NE",
+      "coef": 0.4287676495149787
+    },
+    {
+      "slot": 104,
+      "name": "o_state_code_WV",
+      "coef": -0.19926872369857385
+    },
+    {
+      "slot": 105,
+      "name": "o_state_code_DE",
+      "coef": -0.0993376596362107
+    },
+    {
+      "slot": 106,
+      "name": "o_state_code_ME",
+      "coef": 0.10268341160089145
+    },
+    {
+      "slot": 107,
+      "name": "o_state_code_PR",
+      "coef": -0.5394905861019025
+    },
+    {
+      "slot": 108,
+      "name": "o_state_code_NH",
+      "coef": 0.00798504414797529
+    },
+    {
+      "slot": 109,
+      "name": "o_state_code_MT",
+      "coef": -0.00395105425206473
+    },
+    {
+      "slot": 110,
+      "name": "o_state_code_RI",
+      "coef": 0.18087642320731334
+    },
+    {
+      "slot": 111,
+      "name": "o_state_code_HI",
+      "coef": -0.13792737635833757
+    },
+    {
+      "slot": 112,
+      "name": "o_state_code_SD",
+      "coef": 0.44651485926570605
+    },
+    {
+      "slot": 113,
+      "name": "o_state_code_AK",
+      "coef": 0.1563789993946661
+    },
+    {
+      "slot": 114,
+      "name": "o_state_code_ND",
+      "coef": 0.42341242486372577
+    },
+    {
+      "slot": 115,
+      "name": "o_state_code_WY",
+      "coef": 0.22734338639728263
+    },
+    {
+      "slot": 116,
+      "name": "o_state_code_DC",
+      "coef": -0.23292882559394035
+    },
+    {
+      "slot": 117,
+      "name": "o_state_code_VT",
+      "coef": -0.045444185774947285
+    },
+    {
+      "slot": 118,
+      "name": "o_state_code_GU",
+      "coef": -0.054553022029590295
+    },
+    {
+      "slot": 119,
+      "name": "o_state_code_VI",
+      "coef": 0.4539329954790381
+    },
+    {
+      "slot": 120,
+      "name": "o_state_code___unknown",
+      "coef": 0.0
+    }
+  ]
+}
