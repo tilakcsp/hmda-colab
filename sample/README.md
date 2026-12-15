@@ -1,0 +1,1 @@
+Public FFIEC HMDA snapshot LAR, 2022?2025. Each year contains 25 blocks of 1,000 rows taken at evenly spaced byte offsets. Use this convenience sample for pipeline checks only. Source https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset
